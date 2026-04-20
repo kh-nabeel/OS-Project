@@ -1,0 +1,962 @@
+
+
+---PAGE---
+
+2
+
+---PAGE---
+
+
+
+---PAGE---
+
+Contents
+1 Introduction 3
+2 Activity 1: Book Issue Scheduling (CO1) 4
+2.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.3 Scenario Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.4 Algorithm Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.4.1 Scheduler Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.4.2 Data Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.5 Expected Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2.6 Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+2.7 Limitations & Future Improvements . . . . . . . . . . . . . . . . . . . . . . . 8
+2.7.1 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.7.2 Future Improvements . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+2.8 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+3 Activity 2: Reading Room Seat Allocation (CO2) 9
+3.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.2 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.3 Scenario Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3.4 Algorithm Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.4.1 Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.4.2 Data Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.5 Code Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.5.1 Key Definitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.5.2 Student Thread Logic . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3.5.3 Thread Creation in Main . . . . . . . . . . . . . . . . . . . . . . . . . 11
+3.6 Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+3.7 Fairness Metrics and Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+3.8 Limitations and Future Improvements . . . . . . . . . . . . . . . . . . . . . . 13
+3.8.1 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+3.8.2 Future Improvements . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+3.9 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+4 Activity 3: Book Borrowing Deadlock (CO3) 14
+4.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.2 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.3 Scenario Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.4 Algorithm Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+4.4.1 Deadlock Detection Logic . . . . . . . . . . . . . . . . . . . . . . . . 15
+4.4.2 Recovery — Resource Preemption . . . . . . . . . . . . . . . . . . . . 15
+4.4.3 Data Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+4.5 Code Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+1
+
+---PAGE---
+
+4.6 Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+4.7 Fairness Metrics and Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+4.8 Limitations and Future Improvements . . . . . . . . . . . . . . . . . . . . . . 17
+4.8.1 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+4.8.2 Future Improvements . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+4.9 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+5 Activity 4: Book Catalog Memory Management (CO4) 19
+5.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+5.2 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+5.3 Scenario Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+5.4 Algorithm Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5.4.1 Two-Level Address Translation Logic . . . . . . . . . . . . . . . . . . 20
+5.4.2 Data Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5.5 Code Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+5.5.1 Virtual Address Decomposition . . . . . . . . . . . . . . . . . . . . . 20
+5.5.2 On-Demand Inner Table Allocation . . . . . . . . . . . . . . . . . . . 21
+5.5.3 Page Fault and Hit Handling . . . . . . . . . . . . . . . . . . . . . . . 21
+5.6 Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+5.7 Memory Savings Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+5.8 Limitations and Future Improvements . . . . . . . . . . . . . . . . . . . . . . 22
+5.8.1 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+5.8.2 Future Improvements . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+5.9 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+6 Comparative Analysis 24
+7 Challenges Faced and Solutions 25
+8 Individual Contribution Statement 26
+9 Conclusion 27
+10 References 28
+2
+
+---PAGE---
+
+1 Introduction
+Operating systems manage critical system resources such as processes, memory, and synchro-
+nization when multiple users or threads operate concurrently. Effective management of these
+resources ensures fair, reliable, and efficient system performance.
+This project simulates aDigital Library Resource Managerto demonstrate key operating
+system concepts through practical library-oriented scenarios. In this system, students requesting
+book issues, competing for reading room seats, waiting for borrowed books, and accessing
+catalog records in memory all serve as real-world analogies for classical OS problems.
+The project is structured across four activities. Activity 1 implements a Completely Fair
+Scheduler (CFS) to manage book issue, return, and renewal requests fairly among 20 students.
+Activity 2 uses counting semaphores and mutex locks to allocate a limited 15-seat reading
+room among 20 student threads, with arrival-based queuing and timeout handling. Activity
+3 demonstrates a deadlock scenario where 5 students form a circular wait over 5 books, then
+applies deadlock detection and recovery through resource preemption. Activity 4 simulates a
+two-level page table for translating virtual addresses of 30 book catalog records into physical
+memory addresses, measuring memory savings over a single-level approach.
+Together, these activities show how fundamental OS concepts apply directly to managing a
+digital library system.
+3
+
+---PAGE---
+
+2 Activity 1: Book Issue Scheduling (CO1)
+2.1 Overview
+This activity simulates library book request processing using theCompletely Fair Scheduler
+(CFS)concept. In a busy library, students submit requests of different types: issuing a new
+book, returning an existing one, or renewing a loan. Each type carries a different processing
+weight. The CFS ensures every student receives a fair share of librarian (CPU) time by tracking
+virtual runtime and always serving the student whose virtual runtime is smallest.
+The system simulates 20 students with randomly assigned request types and demonstrates
+fairness in execution order across all request types.
+2.2 Objectives
+•To implement the Completely Fair Scheduler (CFS) concept for library request processing.
+•To assign each student a fair share of librarian processing time using virtual runtime
+tracking.
+•To simulate 20 students with request types: Issue (3 units), Return (1 unit), and Renewal
+(2 units).
+•To demonstrate that CFS prevents any single request type from monopolizing librarian
+time.
+•To measure fairness through average waiting time metrics per request category.
+2.3 Scenario Description
+The library simultaneously receives requests from 20 students. Each request type has a defined
+processing weight:
+Request Type Processing Units (Burst Time) Description
+Issue 3 units Student borrows a new book
+Return 1 unit Student returns a borrowed book
+Renewal 2 units Student renews an existing loan
+Table 2.1: Library Request Types and Processing Units
+Each student is assigned a unique ID and a randomly assigned request type at startup. The
+CFS scheduler always selects the student with the minimum accumulated virtual runtime for
+processing, updating their virtual runtime after each execution.
+4
+
+---PAGE---
+
+2.4 Algorithm Design
+2.4.1 Scheduler Logic
+1. Generate 20 students, each with a randomly assigned request type and corresponding
+burst time.
+2. Initialize virtual runtime for all students to zero.
+3. Select the student with the minimum virtual runtime (the CFS leftmost node).
+4. Process that student’s request and add their burst time to their virtual runtime.
+5. Record completion time and compute waiting time as: Waiting Time = Completion Time
+−Burst Time.
+6. Repeat steps 3–5 until all 20 students have been served.
+7. Compute average waiting time per request type to verify fairness.
+2.4.2 Data Structures
+Student Request Structure
+typedef struct
+{
+intid;
+charname[30];
+chartypeName[10];
+intweight;
+intvruntime;
+intexecuted;
+} Student;
+intcmp(const void*a,const void*b)
+{
+constStudent *s1 = (constStudent *)a;
+constStudent *s2 = (constStudent *)b;
+returns1->vruntime - s2->vruntime;
+}
+intmain()
+{
+Student s[MAX_STUDENTS];
+const char*names[MAX_STUDENTS] = {
+"Alice","Bob","Charlie","Diana","Eve",
+"Frank","Grace","Hank","Ivy","Jack",
+"Karen","Leo","Mia","Nate","Olivia",
+"Paul","Quinn","Rachel","Sam","Tina"
+};
+intweights[MAX_STUDENTS] = {3,3,3,1,2,3,3,1,2,3,3,1,2,3,3,1,2,3,3,3};
+const char*typeNames[MAX_STUDENTS] = {
+"Issue","Issue","Issue","Return","Renewal",
+"Issue","Issue","Return","Renewal","Issue",
+5
+
+---PAGE---
+
+"Issue","Return","Renewal","Issue","Issue",
+"Return","Renewal","Issue","Issue","Issue"
+};
+srand(time(NULL));
+printf("\n=====␣Library␣CFS␣Scheduling␣=====\n");
+for(inti=0; i<MAX_STUDENTS; i++)
+{
+s[i].id = i+1;
+strncpy(s[i].name, names[i], 30);
+strncpy(s[i].typeName, typeNames[i], 10);
+s[i].weight = weights[i];
+s[i].executed = 0;
+s[i].vruntime = rand() % 10;// Random initial virtual runtime
+printf("ID:%2d␣␣%-10s␣%-8s␣␣Weight:%d␣␣Initial␣VRT:%d\n",
+s[i].id, s[i].name, s[i].typeName, s[i].weight, s[i].vruntime);
+}
+printf("\n---␣CFS␣Scheduling␣Start␣---\n");
+intstudents_processed = 0;
+intround = 1;
+while(students_processed < MAX_STUDENTS)
+{
+qsort(s, MAX_STUDENTS,sizeof(Student), cmp);
+printf("\nRound␣%d␣(Sorting␣by␣lowest␣vruntime)\n", round++);
+for(inti=0; i<MAX_STUDENTS; i++)
+{
+if(s[i].executed)
+continue;
+intslice = TIMESLICE / s[i].weight;
+if(slice < 1) slice = 1;
+printf("Processing:␣%-10s␣[%-7s]␣|␣Slice:%2d␣|␣VRT:␣%2d␣->␣%2d\n",
+s[i].name, s[i].typeName, slice, s[i].vruntime, s[i].
+,→vruntime + slice);
+s[i].vruntime += slice;
+s[i].executed = 1;
+students_processed++;
+break;
+}
+}
+6
+
+---PAGE---
+
+2.5 Expected Output
+The program prints a student input table listing ID, request type, and burst time. It then runs the
+CFS simulation printing each step, showing which student is served and at what system time.
+Finally it reports completion time, waiting time, and virtual runtime per student, and calculates
+average waiting time per request type to confirm fairness.
+2.6 Output
+(a) Program Output Screenshot 1
+ (b) Program Output Screenshot 2
+7
+
+---PAGE---
+
+2.7 Limitations & Future Improvements
+2.7.1 Limitations
+•All 20 student requests are assumed to arrive simultaneously; dynamic arrival is not
+modeled.
+•The current implementation does not support weighted fairness for priority users such as
+faculty.
+•Context switching overhead between requests is not accounted for.
+2.7.2 Future Improvements
+•Introduce dynamic arrival times for a more realistic simulation.
+•Implement weighted CFS where faculty requests carry higher scheduling weight.
+•Add a real-time graphical visualization of virtual runtime progression.
+•Integrate with a live library database for actual request scheduling.
+2.8 Conclusion
+This activity demonstrates how the Completely Fair Scheduler concept ensures equitable library
+request processing. By tracking virtual runtime, the CFS prevents Issue requests (with larger
+burst times) from monopolizing librarian time over quicker Return requests. All 20 students are
+served fairly regardless of their request type, confirming the effectiveness of the CFS approach
+in a library management context.
+8
+
+---PAGE---
+
+3 Activity 2: Reading Room Seat Alloca-
+tion (CO2)
+3.1 Overview
+Reading room seat allocation is a classic resource synchronization problem. When multiple
+students simultaneously try to occupy seats in a limited-capacity reading room, improper
+coordination leads to race conditions and incorrect occupancy counts.
+This activity implements acounting semaphorebased seat management system. Students
+are modeled as POSIX threads. The semaphore enforces the seat limit strictly, while a mutex
+lock protects the shared waiting queue counter. Students who find no seat available are queued;
+after a timeout they leave if still unseated.
+3.2 Objectives
+•To implement counting semaphores (sem t) for reading room seat management.
+•To simulate 20 student threads competing for 15 reading room seats.
+•To model realistic arrival spacing with a 1-second interval between student threads.
+•To handle peak-hour demand through a waiting queue mechanism.
+•To implement a timeout where students leave if no seat becomes available after waiting.
+•To prevent race conditions on the waiting queue counter using a mutex lock.
+3.3 Scenario Description
+•Total seats:15 (counting semaphore initialized to 15)
+•Student threads:20
+•Students arrive one per second (sleep(1)between thread creations).
+•A student that finds a seat immediately occupies it for 2 seconds, then releases it.
+•A student that finds no seat joins a waiting queue for 3 seconds, then retries once.
+•If the retry also fails, the student leaves due to timeout.
+•The sharedwaiting studentscounter is protected by a mutex lock to prevent race
+conditions.
+9
+
+---PAGE---
+
+3.4 Algorithm Design
+3.4.1 Logic
+1. Initialize counting semaphoreseatsto 15 andmutexfor the waiting counter.
+2. Spawn 20 student threads with a 1-second gap between each.
+3. Each thread callssem trywait(&seats):
+•Success (seat available): student occupies the seat, reads for 2 seconds, then posts
+the semaphore.
+•Failure (no seat): student incrementswaiting studentsunder mutex, waits 3
+seconds, retries.
+4. After retry: if seat obtained, student reads and releases; otherwise student leaves (timeout),
+decrementing the waiting counter.
+5. All threads are joined before the program exits and resources are destroyed.
+3.4.2 Data Structures
+•sem t seats— counting semaphore initialized toTOTAL SEATS = 15.
+•pthread mutex t mutex— protects thewaiting studentsshared counter.
+•int waiting students— tracks how many students are currently in the waiting queue.
+•pthread t threads[STUDENTS]— one POSIX thread per student.
+3.5 Code Implementation
+3.5.1 Key Definitions
+#defineTOTAL_SEATS 15
+#defineSTUDENTS 20
+sem_t seats;
+pthread_mutex_t mutex;
+intwaiting_students = 0;
+3.5.2 Student Thread Logic
+void* student(void* arg) {
+intid = *((int*)arg);
+printf("Student␣%d␣arrives\n", id);
+if(sem_trywait(&seats) == 0) {
+10
+
+---PAGE---
+
+printf("Student␣%d␣got␣a␣seat\n", id);
+sleep(2);// simulate reading
+printf("Student␣%d␣leaves␣seat\n", id);
+sem_post(&seats);// release seat
+}else{
+pthread_mutex_lock(&mutex);
+waiting_students++;
+printf("Student␣%d␣waiting...␣(Queue:␣%d)\n",
+id, waiting_students);
+pthread_mutex_unlock(&mutex);
+sleep(3);// wait before retry
+if(sem_trywait(&seats) == 0) {
+pthread_mutex_lock(&mutex);
+waiting_students--;
+pthread_mutex_unlock(&mutex);
+printf("Student␣%d␣got␣seat␣after␣waiting\n", id);
+sleep(2);
+sem_post(&seats);
+}else{
+pthread_mutex_lock(&mutex);
+waiting_students--;
+pthread_mutex_unlock(&mutex);
+printf("Student␣%d␣left␣due␣to␣timeout\n", id);
+}
+}
+returnNULL;
+}
+3.5.3 Thread Creation in Main
+sem_init(&seats, 0, TOTAL_SEATS);
+pthread_mutex_init(&mutex, NULL);
+for(inti = 0; i < STUDENTS; i++) {
+ids[i] = i + 1;
+pthread_create(&threads[i], NULL, student, &ids[i]);
+sleep(1);// staggered 1-second arrival
+}
+11
+
+---PAGE---
+
+3.6 Output
+Figure 3.1: Reading Room Seat Allocation — Program Output
+The actual execution shows all 20 students arriving one per second. Because students release
+their seats after only 2 seconds of reading and arrivals are spaced 1 second apart, seats free
+up quickly enough for each subsequent student to obtain one immediately. All 20 students
+successfully obtained a seat with no timeout events in this run.
+12
+
+---PAGE---
+
+3.7 Fairness Metrics and Analysis
+•The counting semaphore strictly caps occupancy at 15 at any instant; no over-booking is
+possible.
+•The mutex lock guarantees thatwaiting studentsupdates are atomic and race-free.
+•Staggered 1-second arrival combined with 2-second reading time ensured all 20 students
+obtained seats without triggering any timeout in the actual run.
+•In a higher-load scenario with faster arrivals, the waiting queue and timeout mechanism
+would activate and limit occupancy correctly.
+3.8 Limitations and Future Improvements
+3.8.1 Limitations
+•Seat count and student count are compile-time constants (#define).
+•The timeout usessleep(3)as an approximation;sem timedwaitwould be more precise.
+•semtrywaitis non-blocking, so the retry is manual rather than a true timed semaphore
+wait.
+3.8.2 Future Improvements
+•Replace the manual retry withsem timedwaitfor a precise, kernel-managed timeout.
+•Support dynamically configurable seat counts at runtime.
+•Add priority access for faculty or research students.
+•Integrate with a real-time seat display board for the reading room.
+3.9 Conclusion
+This activity demonstrates that counting semaphores combined with mutex locks effectively
+manage concurrent access to a shared, limited resource. The reading room seat allocation
+system correctly handled 20 student threads competing for 15 seats with no race conditions or
+double-booking. The timeout mechanism adds practical realism for peak-hour library scenarios.
+13
+
+---PAGE---
+
+4 Activity 3: Book Borrowing Deadlock
+(CO3)
+4.1 Overview
+Deadlock occurs when a set of processes are permanently blocked because each holds a resource
+while waiting for one held by another — adeadly embrace. In a library setting, this happens
+when students simultaneously hold one book each and wait for a book currently held by the next
+student, forming a circular chain from which no one can escape without external intervention.
+This activity creates an exact 5-student, 5-book circular deadlock, detects it using a resource-
+allocation simulation, recovers through resource preemption of a victim student, and runs all
+students to completion.
+4.2 Objectives
+•To understand the four conditions for deadlock: Mutual Exclusion, Hold and Wait, No
+Preemption, and Circular Wait.
+•To simulate a circular wait (deadly embrace) with 5 students and 5 books.
+•To implement a deadlock detection algorithm using work/finish simulation.
+•To implement recovery by preempting all resources from a victim student.
+•To confirm all students complete execution after deadlock resolution.
+4.3 Scenario Description
+Five students — Alice, Bob, Carol, Dave, and Eve — each hold one book and wait for the next
+one in a circular chain. Each student needs exactly 2 books to finish their project.
+Student Book Held Book Waiting For
+Alice B1 B2
+Bob B2 B3
+Carol B3 B4
+Dave B4 B5
+Eve B5 B1
+Table 4.1: Circular Wait — Deadly Embrace Among 5 Students
+This produces the circular dependency:
+Alice→Bob→Carol→Dave→Eve→Alice
+Since all books are allocated and no student can obtain their needed book, the system is in
+full deadlock. The initial available resource vector isB1:0 B2:0 B3:0 B4:0 B5:0.
+14
+
+---PAGE---
+
+4.4 Algorithm Design
+4.4.1 Deadlock Detection Logic
+The detection algorithm simulates the resource-allocation graph usingAllocationandRequest
+matrices:
+1. Initializework[]equal toavailable[].
+2. Initializefinish[i] = 0for all students.
+3. Find a studentiwherefinish[i] == 0and for every bookj: eitherrequest[i][j]
+== 0orwork[j] > 0.
+4. If found: addallocation[i][j]towork[j]for allj, setfinish[i] = 1, set
+progress = 1, repeat.
+5. If no such student is found and anyfinish[i] == 0, those students are deadlocked.
+4.4.2 Recovery — Resource Preemption
+1. Identify all deadlocked students.
+2. Select the first deadlocked student in the list as the victim (Alice in this simulation).
+3. Release all books held by the victim: setavailable[j] = 1for each held book and
+clearallocation[victim][j].
+4. Clear the victim’s request row entirely.
+5. Re-run the detection algorithm; if deadlock persists, preempt the next victim.
+6. Once the deadlock is resolved, execute all students sequentially using available resources.
+4.4.3 Data Structures
+#defineSTUDENTS 5
+#defineBOOKS 5
+intallocation[STUDENTS][BOOKS];// books currently held by each student
+intrequest[STUDENTS][BOOKS];// book each student is waiting for
+intavailable[BOOKS];// books not currently held
+const char*student_names[] = {"Alice","Bob","Carol","Dave","Eve"};
+const char*book_titles[] = {"B1","B2","B3","B4","B5"};
+15
+
+---PAGE---
+
+4.5 Code Implementation
+Initial Setup — Creating the Circular Wait
+intholds[] = {0, 1, 2, 3, 4};// student i holds book i
+intwants[] = {1, 2, 3, 4, 0};// student i wants book (i+1)%5
+for(inti = 0; i < STUDENTS; i++) {
+allocation[i][holds[i]] = 1;
+available[holds[i]] = 0;
+request[i][wants[i]] = 1;
+}
+Preemption Function
+voidpreempt(intvictim) {
+printf("Preempting␣%s\n", student_names[victim]);
+for(intj = 0; j < BOOKS; j++) {
+if(allocation[victim][j]) {
+available[j] = 1;
+allocation[victim][j] = 0;
+}
+request[victim][j] = 0;
+}
+}
+4.6 Output
+Figure 4.1: Book Borrowing Deadlock — Detection and Recovery Output
+16
+
+---PAGE---
+
+The actual program output shows the following sequence of events:
+1.Initial state printed— all students hold one book, all request one book, available = all
+zero.
+2.Deadlock detectedamong all five students: Alice, Bob, Carol, Dave, Eve.
+3.Alice preempted— her book B1 is returned to the available pool. Available becomes
+B1:1 B2:0 B3:0 B4:0 B5:0.
+4.Deadlock resolved— detection loop confirms no remaining cycle.
+5.Execution order: Alice→Eve→Dave→Carol→Bob.
+6.Final state— all books available, all students completed successfully.
+4.7 Fairness Metrics and Analysis
+•Minimal preemption:Only one student (Alice) was preempted to break the deadlock
+involving all five.
+•No permanent starvation:Alice completed execution first after preemption, so she did
+not lose progress permanently.
+•Complete resolution:A single preemption cycle was sufficient; all five students com-
+pleted without further intervention.
+•Resource reuse:Each student’s books were returned to the available pool immediately
+upon their completion, enabling subsequent students to proceed.
+4.8 Limitations and Future Improvements
+4.8.1 Limitations
+•The victim is always the first deadlocked student in the array; no cost-minimizing selection
+is implemented.
+•Each student holds exactly one book before requesting a second; more complex multi-hold
+scenarios are not modeled.
+•Book and student counts are fixed compile-time constants.
+4.8.2 Future Improvements
+•Implement cost-based victim selection to minimize total rollback effort.
+•Support multi-copy books to naturally reduce deadlock probability.
+•Add a book reservation system to eliminate the Hold-and-Wait condition entirely.
+•Build a real-time deadlock monitoring dashboard for library administrators.
+17
+
+---PAGE---
+
+4.9 Conclusion
+This activity clearly demonstrates how a circular book borrowing scenario produces a system-
+wide deadlock. The detection algorithm correctly identified all five involved students, and a
+single preemption of Alice’s held book was sufficient to break the cycle. Following recovery,
+all five students completed their tasks in an orderly sequence — Alice, Eve, Dave, Carol, Bob
+— confirming that the detection and preemption approach is both correct and efficient for this
+library deadlock scenario.
+18
+
+---PAGE---
+
+5 Activity 4: Book Catalog Memory Man-
+agement (CO4)
+5.1 Overview
+When a library system loads book catalog records into memory, the operating system must
+efficiently manage which records occupy the limited physical memory frames. Atwo-level page
+tabledivides the virtual address space hierarchically, allocating inner page tables on demand
+rather than upfront, saving significant memory compared to a flat single-level approach.
+This activity implements a two-level page table with a 16-bit virtual address space to simulate
+address translation for 30 book catalog records, measures the resulting memory savings, and
+handles page faults when a catalog page is not yet loaded.
+5.2 Objectives
+•To implement a two-level page table (outer + inner) for book catalog address translation.
+•To simulate virtual-to-physical address translation for 30 book catalog records.
+•To handle page faults by allocating free physical frames on demand.
+•To calculate and compare memory usage between single-level and two-level page tables.
+•To demonstrate re-access HITs once a page is already loaded into a physical frame.
+5.3 Scenario Description
+•Virtual address space:16 bits (256 pages of 256 bytes each)
+•Virtual address layout:4 bits outer index|4 bits inner index|8 bits page offset
+•Outer page table:16 entries (pointers to inner tables, NULL until allocated)
+•Inner page tables:allocated on demand viacalloc; each has 16 entries
+•Physical frames:64 frames available (FRAME COUNT = 64)
+•Book records:30 records, each mapped to one page (VA = record index×256)
+•Re-access test:first 5 records are re-accessed after initial translation to confirm HITs
+19
+
+---PAGE---
+
+5.4 Algorithm Design
+5.4.1 Two-Level Address Translation Logic
+1. Decompose virtual address (V A) into outer index, inner index, and offset using bit shifting.
+2. Check if the inner page table forouter indexexists; if not, allocate it withcalloc
+(demand paging).
+3. Look up the Page Table Entry (PTE) atinner table[outer index][inner index].
+4. IfPTE.valid == 0: PAGE FAULT — allocate a free physical frame, store its number
+in PTE, markPTE.valid = 1.
+5. IfPTE.valid == 1: HIT — use the stored frame number directly.
+6. Physical address =frame number×PAGE SIZE + offset.
+5.4.2 Data Structures
+#definePAGE_SIZE 256// bytes per page
+#defineVADDR_BITS 16// 16-bit virtual address space
+#defineOUTER_BITS 4// 4 bits -> 16 outer entries
+#defineINNER_BITS 4// 4 bits -> 16 inner entries per table
+#defineOFFSET_BITS 8// 8 bits -> 256-byte page offset
+#defineOUTER_SIZE 16
+#defineINNER_SIZE 16
+#defineFRAME_COUNT 64
+typedef struct{
+intvalid;// 1 = page loaded in memory
+intframe_number;// physical frame number
+} PTE;
+PTE *inner_tables[OUTER_SIZE];// NULL until allocated on demand
+intframe_bitmap[FRAME_COUNT];// 0=free, 1=used
+5.5 Code Implementation
+5.5.1 Virtual Address Decomposition
+intouter_idx = (va >> (INNER_BITS + OFFSET_BITS)) & (OUTER_SIZE - 1);
+intinner_idx = (va >> OFFSET_BITS) & (INNER_SIZE - 1);
+intoffset = va & ((1 << OFFSET_BITS) - 1);
+20
+
+---PAGE---
+
+5.5.2 On-Demand Inner Table Allocation
+if(inner_tables[outer_idx] == NULL) {
+inner_tables[outer_idx] = calloc(INNER_SIZE,sizeof(PTE));
+if(inner_tables[outer_idx] == NULL) {
+fprintf(stderr, "ERROR:␣calloc␣failed␣for␣inner␣table\n");
+return-1;
+}
+inner_allocs++;
+}
+5.5.3 Page Fault and Hit Handling
+PTE *pte = &inner_tables[outer_idx][inner_idx];
+if(!pte->valid) {
+intframe = alloc_frame();// find a free physical frame
+pte->frame_number = frame;
+pte->valid = 1;
+page_faults++;
+*pa_out = frame * PAGE_SIZE + offset;
+return0;// PAGE FAULT
+}else{
+page_hits++;
+*pa_out = pte->frame_number * PAGE_SIZE + offset;
+return1;// HIT
+}
+5.6 Output
+Figure 5.1: Statistics and Memory Analysis Output
+21
+
+---PAGE---
+
+The actual program output confirms the following results:
+Metric Value
+Total accesses 35 (30 initial + 5 re-accesses)
+Page faults 30
+Page hits 5
+Hit rate 14.3%
+Frames used 30 / 64
+Inner tables allocated 2 (demand paging)
+Table 5.1: Page Fault and Hit Statistics from Actual Execution
+All 30 initial accesses result in PAGE FAULTs because each book record is accessed for the
+first time and its page is not yet in memory. The 5 re-accesses of books 1001–1005 are all HITs,
+confirming the page table correctly retains loaded pages between accesses.
+5.7 Memory Savings Analysis
+Metric Value
+Virtual address space 16 bits (256 pages of 256 bytes)
+Single-level table size 2048 bytes
+Two-level table size 384 bytes (128 outer + 256 inner)
+Memory saved 1664 bytes (81.2%)
+Table 5.2: Memory Savings: Single-Level vs. Two-Level Page Table
+A single-level page table requires an entry for all 256 possible virtual pages upfront (2048
+bytes). The two-level approach allocated only 2 inner tables (demand paging) for the 30 records
+accessed, resulting in an81.2% reductionin page table memory consumption.
+5.8 Limitations and Future Improvements
+5.8.1 Limitations
+•Frame count (64) and page size (256 bytes) are compile-time constants; the simulation
+does not implement a page replacement algorithm for when all frames are exhausted.
+•Thealloc frame()function returns -1 when out of frames, but no eviction policy is
+implemented.
+5.8.2 Future Improvements
+•Integrate an LRU or Optimal page replacement algorithm to handle frame exhaustion
+gracefully.
+•Extend to a three-level page table for support of larger virtual address spaces.
+•Add graphical visualization of the page table hierarchy and frame allocation map.
+22
+
+---PAGE---
+
+5.9 Conclusion
+This activity demonstrates how a two-level page table structure can efficiently manage physical
+memory in applications such as a library book catalog. Unlike a single-level paging system that
+allocates memory uniformly, the two-level approach uses a hierarchical design where inner page
+tables are created only when needed. This dynamic allocation significantly reduces unnecessary
+memory usage and improves overall space efficiency. By organizing memory in multiple levels,
+the system is better suited to handle sparse address spaces, making it a practical and scalable
+solution for modern computing environments.
+In addition, the simulation confirms the correct functioning of the two-level paging mech-
+anism through its handling of memory accesses. Initially, when pages are accessed for the
+first time, the system loads them into memory, and on subsequent accesses, it retrieves them
+efficiently without repeated allocation. This behavior highlights the effectiveness of the page
+mapping and lookup process. Overall, the experiment provides valuable insight into how two-
+level paging enhances both memory utilization and access performance, making it a reliable
+approach for efficient memory management.
+23
+
+---PAGE---
+
+6 Comparative Analysis
+Parameter Activity 1: Book Is-
+sue SchedulingActivity 2: Reading
+Room Seat Alloca-
+tionActivity 3: Book
+Borrowing Dead-
+lockActivity 4: Book
+Catalog Memory
+Management
+OS Concept CPU Scheduling
+(CFS)Process Synchro-
+nizationDeadlock Detection
+& RecoveryMemory Manage-
+ment (Two-Level
+Paging)
+Scenario 20 students submit
+book Issue, Re-
+turn, and Renewal
+requests simultane-
+ously20 students compete
+for 15 reading room
+seats with staggered
+1-second arrivals5 students each hold
+1 book and wait for
+the next in a circular
+chain30 book catalog
+records are mapped
+to physical memory
+via two-level address
+translation
+Real-world Anal-
+ogyFair distribution of
+librarian time across
+all request typesStudents queuing for
+a reading room seat
+during peak study
+hoursStudents deadlocked
+because each holds
+one book and waits
+for another held by
+the next studentLoading a large li-
+brary catalog into
+limited RAM using
+hierarchical page ta-
+bles
+Entities Used Student request pro-
+cessesStudent POSIX
+threadsStudent threads +
+book resources (B1–
+B5)Book catalog records
+as virtual memory
+pages
+Resources Used Librarian CPU time 15 reading room
+seatsBooks B1, B2, B3,
+B4, B5 (1 copy each)64 physical memory
+frames
+Method / Algo-
+rithmCompletely Fair
+Scheduler — always
+serve minimum vir-
+tual runtime studentCounting semaphore
+(semt) + Mutex
+lock + timeout retryWork/finish dead-
+lock detection +
+resource preemption
+of victimTwo-level page ta-
+ble with on-demand
+callocinner table
+allocation
+Simulation Size 20 student requests
+(Issue/Return/Re-
+newal)15 seats, 20 student
+threads5 students, 5 books 30 book records, 35
+total accesses
+Solution Imple-
+mentedServe minimum
+VRT student; update
+VRT by burst time
+after each executionsemtrywaitcon-
+trols seat access; mu-
+tex protects waiting
+counter;sleep(3)
+retry timeoutPreempt Alice (first
+deadlocked), release
+B1; re-run detection
+until resolvedDecompose V A into
+outer/inner/offset
+bits; allocate inner
+tables on demand;
+handle faults
+Key Actual Result Fair execution order
+across all three re-
+quest typesAll 20 students ob-
+tained seats without
+any timeout eventOne preemption of
+Alice resolved full
+5-student deadlock;
+execution order:
+Alice, Eve, Dave,
+Carol, Bob30 page faults, 5
+hits, 14.3% hit rate,
+81.2% memory
+saved vs. single-
+level
+System Goal Equal librarian pro-
+cessing time for all
+students regardless
+of request complex-
+itySafe concurrent seat
+access at peak hours
+without double-
+bookingPrevent permanent
+halt of library bor-
+rowing system due to
+circular book depen-
+dencyEfficient physical
+memory use when
+loading the library
+book catalog
+Table 6.1: Comparative Analysis of Digital Library Resource Manager Activities
+24
+
+---PAGE---
+
+7 Challenges Faced and Solutions
+Component Challenges Faced Solutions Implemented
+Book Issue Scheduling
+(Activity 1)Implementing CFS required accurate vir-
+tual runtime tracking across three request
+types with different burst times. Ensuring
+the minimum-VRT student is always se-
+lected next without a red-black tree struc-
+ture required careful linear scanning.All students were stored in an array
+scanned each round to find the minimum
+VRT. After processing, the selected stu-
+dent’s VRT was incremented by their burst
+time. This approach correctly replicates
+CFS fairness at the 20-student simulation
+scale.
+Reading Room Seat Al-
+location (Activity 2)Multiple student threads concurrently in-
+cremented and decremented the shared
+waiting studentscounter, creating a
+race condition risk. Usingsem trywait
+(non-blocking) also required a man-
+ual sleep-based timeout retry mechanism
+rather than a kernel-managed timed wait.All reads and writes to
+waiting studentswere wrapped
+withpthread mutexlockand
+pthread mutexunlock. The timeout
+was modeled withsleep(3)between the
+first failedsem trywaitand the retry,
+faithfully simulating a student waiting
+before deciding to leave.
+Book Borrowing Dead-
+lock (Activity 3)Designing a guaranteed circular wait with
+5 students and 5 books required care-
+ful initialization so all resources are ex-
+hausted at the start and no student can
+proceed. The post-recovery execution
+phase also needed correct logic to avoid
+re-entering deadlock.Theholds[]andwants[]arrays were
+initialized so studentiholds bookiand
+wants book(i+ 1)%5, guaranteeing the
+cycle. After preempting Alice and return-
+ing B1 to available, the detection loop was
+re-run to confirm resolution before begin-
+ning the execution phase.
+Book Catalog Memory
+Management (Activity
+4)Implementing two-level page table ad-
+dress translation required precise bit ma-
+nipulation to decompose 16-bit V As cor-
+rectly. A potential null-pointer derefer-
+ence existed ifcallocfailed during inner
+table allocation, and memory savings cal-
+culations required careful size accounting.A NULL check was added after every
+calloccall with an error exit. Ad-
+dress decomposition was verified step-by-
+step against the 16-bit V A layout diagram.
+Memory savings were computed inside
+printmemoryanalysis()by com-
+paringsizeof(PTE)×total pages
+against the actual allocated outer and in-
+ner table sizes.
+System Testing and De-
+buggingActivities 2 and 3 produced non-
+deterministic output depending on OS
+thread scheduling order. Activity 3 had to
+consistently produce the full circular wait
+on every run to demonstrate the deadlock
+reliably.Intermediateprintfstatements were in-
+serted at every key state transition (ar-
+rives, got seat, waiting, leaves, preempted,
+completes). Each module was compiled
+and tested independently before integra-
+tion. Fixedholds[]andwants[]ar-
+rays in Activity 3 replaced any randomized
+initialization to guarantee a reproducible
+deadlock on every execution.
+Table 7.1: Challenges Faced and Solutions in the Digital Library Resource Manager
+25
+
+---PAGE---
+
+8 Individual Contribution Statement
+Team Member Role Contribution
+Harinarayanan S Team Lead Led the overall project coordination and con-
+tributed to Activity 3:Book Borrowing Dead-
+lock
+Nidhin Shan Developer contributed to Activity 1:Book Issue Scheduling
+Muhammed Aslah KK Documentation Lead Assisted in Activity 2 implementation and pre-
+pared the project documentation,report format-
+ting.
+Jithin Bino Developer Contributed to Activity 1:Book Issue Schedul-
+ing
+Munassir Ismayil TK Developer
+Ebenezer Roy Paulose Developer Contributed to Activity 4:Book catalog Memory
+Management
+Jasim Muhammed Hassan Developer Contributed To Activity 4:Book catalog Mem-
+ory Management
+VS Abinav Developer Contributed to Activity 3:Book Borrowing
+DeadLock
+K H Nabeel Technical Lead Led the overall contribution of the activities and
+contributed Activity 2:Reading Room Alloca-
+tion
+Sijas A Developer Contributed to Activity 2:Reading Room Allo-
+cation
+Table 8.1: Team Member Roles and Contributions
+26
+
+---PAGE---
+
+9 Conclusion
+This project presents aDigital Library Resource Managerthat applies four fundamental
+operating system concepts to practical library management scenarios. Each activity addresses
+a distinct challenge that arises when multiple students interact concurrently with shared library
+resources.
+Activity 1 applied the Completely Fair Scheduler to ensure that book Issue, Return, and
+Renewal requests are processed equitably by tracking virtual runtime, preventing heavier re-
+quests from dominating librarian time. Activity 2 used counting semaphores and mutex locks
+to safely allocate 15 reading room seats among 20 concurrent student threads with staggered
+arrivals, successfully handling all students without any race condition, double-booking, or
+timeout event. Activity 3 demonstrated how a circular book borrowing dependency creates a
+system-wide deadlock among all five students, and showed that a single resource preemption
+— returning Alice’s held book B1 to the available pool — was sufficient to break the cycle
+and allow all five students to complete in the order Alice, Eve, Dave, Carol, Bob. Activity 4
+implemented a two-level page table that reduced page table memory by 81.2% compared to
+a single-level approach while correctly handling 30 page faults on initial access and 5 hits on
+re-access for the 30 book catalog records.
+Together, these four implementations confirm that operating system principles — scheduling
+fairness, synchronization, deadlock handling, and hierarchical memory management — directly
+and effectively solve the resource management challenges of a real-world digital library system.
+27
+
+---PAGE---
+
+10 References
+1. Abraham Silberschatz, Peter B. Galvin, Greg Gagne,Operating System Concepts, 10th
+ed., Wiley.
+2. Andrew S. Tanenbaum,Modern Operating Systems, 4th ed., Pearson.
+3. William Stallings,Operating Systems: Internals and Design Principles, Pearson.
+4. Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau,Operating Systems: Three
+Easy Pieces, available athttps://pages.cs.wisc.edu/ ˜remzi/OSTEP/
+5. GeeksforGeeks,Operating System Tutorial, available at:https://www.geeksforgeeks.
+org/operating-systems/
+6. NPTEL,Operating Systems Course, available at:https://nptel.ac.in/courses/
+106106144
+7. Gate Smashers,Operating System Playlist, available at:https://www.youtube.com/
+c/GateSmashers
+8. Neso Academy,Operating Systems Tutorials, available at:https://www.youtube.
+com/c/NesoAcademy
+28
