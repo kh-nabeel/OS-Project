@@ -1,32 +1,42 @@
-# Digital Library Resource Manager
+# Library Management System
 
-This repository contains the source code for the "Digital Library Resource Manager" Operating Systems project. The project is split into four distinct activities designed to map classic Operating System conceptual problems to real-world library administration challenges. 
+This repository contains the source code for the "**Library Management System**" Operating Systems project. The project demonstrates the application of core Operating System concepts to real-world library administration challenges. It features four distinct activities addressing CPU scheduling, process synchronization, deadlock detection and recovery, and memory management.
 
-## Overview
+## Project Overview & Activities
 
-1. **Activity 1: Book Issue Scheduling (CO1)**  
-   - Employs a Completely Fair Scheduler (CFS) virtualization strategy to equitably distribute processing time among 20 varying book requests (Issue, Return, Renewal).
+The system uses foundational OS mechanics to orchestrate library resources efficiently and without conflicts.
 
-2. **Activity 2: Reading Room Seat Allocation (CO2)**  
-   - Utilizes counting semaphores and mutex locks via POSIX threads (`pthreads`) to manage synchronous access for 20 students competing for 15 reading room seats, simulating wait lengths and seat timeouts.
+### 1. Activity 1: Book Issue Scheduling (CO1)
+*   **OS Concept**: CPU Scheduling (Completely Fair Scheduler - CFS)
+*   **Scenario**: 20 students submit varying requests: issuing a new book, returning an existing one, or renewing a loan. Each task has a different complexity weight (Issue: 3, Return: 1, Renewal: 2).
+*   **Algorithm Design**: Employs the CFS logic using a "virtual runtime". Students with the minimum accumulated runtime receive librarian attention next. This prevents complex issues from starving simpler requests (like returns), ensuring strict fairness across all user requests.
 
-3. **Activity 3: Book Borrowing Deadlock (CO3)**  
-   - Implements a resource allocation diagram loop simulating a circular deadly embrace between 5 students and 5 books. It uses Deadlock Detection algorithms and Resource Preemption to recover from and resolve the block seamlessly. 
+### 2. Activity 2: Reading Room Seat Allocation (CO2)
+*   **OS Concept**: Process Synchronization (Semaphores and Mutex Locks)
+*   **Scenario**: 20 students arrive at a library reading room with a strict capacity of 15 seats. Arrivals are staggered by 1 second intervals.
+*   **Algorithm Design**: Modeling each student as a POSIX thread, the program uses a counting semaphore initialized to the seat limit (15). A `pthread` mutex lock acts as a gatekeeper for a shared waiting queue counter. It prevents race conditions when students enter, queue due to capacity, or leave when their reading session completes.
 
-4. **Activity 4: Book Catalog Memory Management (CO4)**  
-   - Generates a Two-level structured Page Table. It decomposes 16-bit virtual memory addresses, allocating sub-pages dynamically to measure up to 81.2% memory structure savings mapped over arrays modeling catalog hits and page faults. 
+### 3. Activity 3: Book Borrowing Deadlock (CO3)
+*   **OS Concept**: Deadlock Detection and Recovery (Resource Preemption)
+*   **Scenario**: 5 students each hold exactly 1 book and are waiting for a second book held by another student, creating an unbreakable circular dependency—a classical "Deadly Embrace".
+*   **Algorithm Design**: Implements a deadlock detection algorithm simulating the resource-allocation work graph. When a circular wait is observed, the system forcibly preempts its first victim (Alice), returning her book to the pool to resolve the lock and allowing the entire sequence to successfully complete.
+
+### 4. Activity 4: Book Catalog Memory Management (CO4)
+*   **OS Concept**: Hierarchical Virtual Memory (Two-Level Paging)
+*   **Scenario**: Translating virtual locations of 30 library book catalog records into physical RAM frame pointers.
+*   **Algorithm Design**: Utilizes a 16-bit virtual address divided into Outer Table, Inner Table, and Offset slices. Rather than reserving all addressable space, inner tables are mapped on-demand (`calloc`) during page faults, calculating up to an 81.2% memory structure usage savings compared to single-level mappings.
 
 ---
 
 ## Technical Dependencies & Setup Requirements
 
-The software implementations primarily leverage standard C system libraries along with POSIX compliant routines (`<pthread.h>`, `<unistd.h>`, `<semaphore.h>`).
+The core source files employ standard C system libraries along with POSIX compliant routines (`<pthread.h>`, `<unistd.h>`, `<semaphore.h>`).
 
-* **Operating System**: Linux Environment (Ubuntu, Debian, macOS, or Windows Subsystem for Linux - WSL). 
-* **Compiler**: GCC (GNU Compiler Collection).
-* **Build tool (Optional)**: `make` or terminal access to run GCC manually.
+*   **Operating System**: Linux Environment (Ubuntu, Debian, macOS, or Windows Subsystem for Linux - WSL).
+*   **Compiler**: GCC (GNU Compiler Collection).
+*   **Build tool (Optional)**: Terminal access to run GCC manually.
 
-> **Note to Windows Evaluators:** Activity 2 extensively implements kernel-dependent POSIX threading `pthread` which does not compile on native Windows C out-of-the-box (like MSVC). Please ensure you compile and run these sources using WSL, MSYS2, or MinGW on Windows machinery, or simply use an online Linux terminal environment.
+> **Note**: Activity 2 relies upon kernel-dependent POSIX threading which does not natively compile on out-of-the-box Windows MSVC compilers. Use WSL or an online Linux terminal environment.
 
 ---
 
@@ -35,50 +45,51 @@ The software implementations primarily leverage standard C system libraries alon
 To execute each respective environment, navigate your terminal into the root directory of this repository and compile each script leveraging standard `gcc` tools.
 
 #### 1. Book Issue Scheduling
-Compile:
-```bash
-gcc activity1_cfs.c -o activity1
-```
-Run:
-```bash
-./activity1
-```
+Compile: `gcc activity1_cfs.c -o activity1`  
+Run: `./activity1`
 
 #### 2. Reading Room Seat Allocation
-Compile (requires pthread linking):
-```bash
-gcc activity2_seats.c -o activity2 -lpthread
-```
-Run:
-```bash
-./activity2
-```
+Compile: `gcc activity2_seats.c -o activity2 -lpthread`  
+Run: `./activity2`
 
 #### 3. Book Borrowing Deadlock
-Compile:
-```bash
-gcc activity3_deadlock.c -o activity3
-```
-Run:
-```bash
-./activity3
-```
+Compile: `gcc activity3_deadlock.c -o activity3`  
+Run: `./activity3`
 
 #### 4. Book Catalog Memory Management
-Compile:
-```bash
-gcc activity4_memory.c -o activity4
-```
-Run:
-```bash
-./activity4
-```
+Compile: `gcc activity4_memory.c -o activity4`  
+Run: `./activity4`
 
 ---
 
-## Sample Execution Output Overviews
+## Complete Execution Outputs
 
-#### Activity 2 (Seat Allocation Partial Output)
+### Activity 1: Book Issue Scheduling Output
+```text
+===== Library CFS Scheduling =====
+ID    | Name       | Type     | Weight | Initial VRT
+------------------------------------------------------
+ID:1   Alice      Issue      Weight:3  Initial VRT:4
+ID:2   Bob        Issue      Weight:3  Initial VRT:1
+... (20 students initialized with random VRT) ...
+
+--- CFS Scheduling Start ---
+
+Round 1 (Sorting by lowest vruntime)
+Processing: Grace      [Issue  ] | Burst: 3 | VRT:  0 ->  3
+
+Round 2 (Sorting by lowest vruntime)
+Processing: Quinn      [Renewal] | Burst: 2 | VRT:  0 ->  2
+
+... (Iterative rounds adjusting min vruntime until completion) ...
+
+Round 20 (Sorting by lowest vruntime)
+Processing: Ivy        [Renewal] | Burst: 2 | VRT:  9 -> 11
+
+--- All Requests Completed ---
+```
+
+### Activity 2: Reading Room Seat Allocation Output
 ```text
 ===== Reading Room Seat Allocation =====
 Total Seats : 15
@@ -89,14 +100,34 @@ Student 1 arrives
 Student 1 got a seat
 Student 2 arrives
 Student 2 got a seat
-...
 Student 1 leaves seat
-Student 17 arrives
-Student 17 got a seat
+Student 3 arrives
+Student 3 got a seat
+Student 2 leaves seat
+... (1-second stagger prevents full capacity limits triggering) ...
+Student 19 arrives
+Student 19 got a seat
+Student 18 leaves seat
+Student 20 arrives
+Student 20 got a seat
+Student 19 leaves seat
+Student 20 leaves seat
+
+--- Reading Room Simulation Complete ---
 ```
 
-#### Activity 3 (Deadlock Resolution Output Segment)
+### Activity 3: Book Borrowing Deadlock Output
 ```text
+===== Book Borrowing Deadlock =====
+
+[1] Initial State (Creating Circular Wait)
+  - Alice holds B1 and waits for B2
+  - Bob holds B2 and waits for B3
+  - Carol holds B3 and waits for B4
+  - Dave holds B4 and waits for B5
+  - Eve holds B5 and waits for B1
+  Initial Available Pool: B1:0 B2:0 B3:0 B4:0 B5:0 
+
 [2] Running Deadlock Detection Circuit...
 Deadlock detected among 5 students:
  - Alice is deadlocked.
@@ -117,8 +148,22 @@ Execution sequence: Alice -> Eve -> Dave -> Carol -> Bob
 [5] Final state — All books returned efficiently, all students completed.
 ```
 
-#### Activity 4 (Memory Management Summary Output)
+### Activity 4: Book Catalog Memory Management Output
 ```text
+===== Book Catalog Memory Management (Two-level Paging) =====
+
+Access Record 00 (VA: 0000) -> FAULT (PA: 0000)
+Access Record 01 (VA: 0100) -> FAULT (PA: 0100)
+... (Up to Record 29) ...
+Access Record 29 (VA: 1D00) -> FAULT (PA: 1D00)
+
+--- Re-accessing records 0 to 4 to establish hits ---
+Access Record 00 (VA: 0000) -> HIT   (PA: 0000)
+Access Record 01 (VA: 0100) -> HIT   (PA: 0100)
+Access Record 02 (VA: 0200) -> HIT   (PA: 0200)
+Access Record 03 (VA: 0300) -> HIT   (PA: 0300)
+Access Record 04 (VA: 0400) -> HIT   (PA: 0400)
+
 --- Results ---
 Total accesses         : 35
 Page faults            : 30
